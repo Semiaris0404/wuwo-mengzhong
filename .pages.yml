@@ -1,0 +1,56 @@
+# Pages CMS 后台配置：https://app.pagescms.org
+media:
+  input: img
+  output: img
+content:
+  - name: site
+    label: 作品内容
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: sample
+        label: 风格展示
+        type: object
+        list: true
+        fields:
+          - { name: t, label: 系列标题, type: string }
+          - { name: e, label: 英文标题, type: string }
+          - { name: d, label: 系列说明, type: string }
+          - name: works
+            label: 作品
+            type: object
+            list: true
+            fields:
+              - { name: i, label: 图片, type: image }
+              - { name: c, label: 名称（可留空）, type: string }
+              - { name: w, label: 图宽（新图留空）, type: number }
+              - { name: h, label: 图高（新图留空）, type: number }
+      - name: commission
+        label: 单约委托
+        type: object
+        list: true
+        fields:
+          - { name: t, label: 分类标题, type: string }
+          - { name: e, label: 英文标题, type: string }
+          - name: works
+            label: 作品
+            type: object
+            list: true
+            fields:
+              - { name: i, label: 图片, type: image }
+              - { name: n, label: 名称, type: string }
+              - { name: p, label: 价格, type: string }
+              - { name: s, label: 状态, type: string }
+              - { name: k, label: "名称颜色，如 #2f74c0", type: string }
+              - { name: r, label: 所需内容, type: string, list: true }
+              - { name: w, label: 图宽（新图留空）, type: number }
+              - { name: h, label: 图高（新图留空）, type: number }
+      - name: cert
+        label: 授权书展示图
+        type: object
+        fields:
+          - { name: i, label: 图片, type: image }
+          - { name: c, label: 名称, type: string }
+          - { name: w, label: 图宽（新图留空）, type: number }
+          - { name: h, label: 图高（新图留空）, type: number }
