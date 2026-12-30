@@ -16,3 +16,5 @@
 ## 网站更新
 
 `main` 分支每次有改动，`.github/workflows/deploy.yml` 会自动把网站更新到 <https://wuwo-mengzhong.surge.sh>。需要在仓库的 Settings → Secrets and variables → Actions 里设置 `SURGE_TOKEN`。
+
+GitHub 网页由 `.github/workflows/pages.yml` 发布到 <https://semiaris0404.github.io/wuwo-mengzhong/>，需要在 Settings → Pages 里把 Source 设为 GitHub Actions。

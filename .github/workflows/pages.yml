@@ -1,0 +1,51 @@
+name: 发布 GitHub 网页
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      on: ${{ steps.check.outputs.on }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
+            echo "on=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::还没有在 Settings → Pages 里开启网页，这次没有发布"
+          fi
+      - if: steps.check.outputs.on == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.check.outputs.on == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.check.outputs.on == 'yes'
+        run: |
+          npm install --no-save --no-audit --no-fund sharp@0.34.5
+          node scripts/build.mjs
+      - if: steps.check.outputs.on == 'yes'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: needs.build.outputs.on == 'yes'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
