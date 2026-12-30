@@ -19,14 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: 检查内容文件
-        run: node -e "JSON.parse(require('fs').readFileSync('content/site.json','utf8'))"
+      - name: 生成网页和缩略图
+        run: |
+          npm install --no-save --no-audit --no-fund sharp@0.34.5
+          node scripts/build.mjs
       - name: 上传到 Surge
         run: |
           if [ -z "$SURGE_TOKEN" ]; then
             echo "::warning::还没有设置 SURGE_TOKEN，这次没有更新网站"
             exit 0
           fi
-          mkdir dist
-          cp -r index.html app.js style.css img content dist/
           npx --yes surge@0.59.0 ./dist "$SITE"

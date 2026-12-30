@@ -8,7 +8,7 @@ const swash=(k,id)=>{const s=SW[k];return `<svg class="sw ${k=='L'?'l':'r'}" vie
 const nm=c=>String(c??'').replace(/^\s*(?:-\s*[“"]?|>\s*)/,'').replace(/\s*(?:[”"]?\s*-|。)\s*$/,'');
 const K={g:['#2563d9','#0b7f5c','#7b3fc4','#c22f5b'],own:'#b06000'};
 const PAGES=[['sample','风格展示','Sample_Display'],['commission','单约委托','Commission_info'],['customized','定制须知','Customized_Must_Read']];
-const img=(w,lazy=1)=>`<img src="${esc(w.i)}" width="${+w.w||1000}" height="${+w.h||700}"${w.w&&w.h?"":" data-auto"} alt="${esc(w.n||w.c||'')}"${lazy?' loading="lazy"':''} decoding="async">`;
+const img=(w,lazy=1)=>`<img src="${esc(w.t||w.i)}" width="${+w.w||1000}" height="${+w.h||700}"${w.w&&w.h?"":" data-auto"} alt="${esc(w.n||w.c||'')}"${lazy?' loading="lazy"':''} decoding="async">`;
 const title=t=>`<h1 class="title"><span>${t.replace('。','<span class="dot"></span>')}</span><span class="opi" aria-hidden="true">${[...'100%OFFOPI'].map(c=>`<i style="font-style:normal">${c}</i>`).join('')}</span></h1>`;
 const side=w=>`<div class="side"><div class="words"><span>${w[0]}</span><b>${w[1]}</b><span>${w[2]}</span></div><div class="ver">✧ 2025 ✧ VER ✧</div></div>`;
 const banner=(id,t,sub,w)=>`<header class="paper ban">${swash('L',id+'l')}${swash('R',id+'r')}<div class="wild" aria-hidden="true">Wild Design)</div><div class="in">${title(t)}<p class="sub">${sub}</p></div>${side(w)}</header>`;
