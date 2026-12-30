@@ -12,3 +12,7 @@
 本地预览：在本目录运行 `python3 -m http.server`，打开 <http://localhost:8000>。
 
 更换图片时，请清空该作品的图宽和图高，页面会按新图比例显示。
+
+## 网站更新
+
+`main` 分支每次有改动，`.github/workflows/deploy.yml` 会自动把网站更新到 <https://wuwo-mengzhong.surge.sh>。需要在仓库的 Settings → Secrets and variables → Actions 里设置 `SURGE_TOKEN`。
